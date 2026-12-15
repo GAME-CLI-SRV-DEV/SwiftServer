@@ -13,9 +13,14 @@ set the output.
 registration is required. you can use register Initialize for the registration preset by fellow goanimators.
 
 # Mobile Execution
-Requires Winlator. to install winlator, use ADB/AdvancedFlow to bypass Sideloading Verification.
+Requires Winlator/WineTermux. to install winlator, use ADB/AdvancedFlow to bypass Sideloading Verification.
 wireless adb apps include: Shizuku(FREE). otherwise, install using a PC.
 
 Winlator Installation is Developer Options Only however. 
 
-execute the batch file in cmd.
+execute the batch file in cmd like you do.
+
+# Cloud VPS Execution
+Your Server Must be Compatible with Windows Server, otherwise, You still need wine on server.
+
+
