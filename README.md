@@ -5,7 +5,7 @@ alternative for Cepstral, which will be pulled from gospeech due to VoiceForgePr
 > [!CAUTION]
 > This Software Does Not Support VoiceForge. Use FlashThemes as a Alternative for Wrapper Offline.\
 > FlashThemes works well on Winlator, except when it comes to playing video directly. it is only useful for TTS.\
-> FlashThemes Wont drop VoiceForge For Now.
+> FlashThemes Wont drop VoiceForge For Now. But, it is still recommended to use Fish Audio for Barney error.
 
 # Execution/Registration
 Install Cepstral Voices, and power up the launcher via cmd.
