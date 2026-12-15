@@ -1,0 +1,36 @@
+name: Auto Convert TXT to CRLF
+
+on:
+  push:
+    paths:
+      - '**.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  convert-crlf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Convert txt to CRLF and ensure trailing newline
+        run: |
+          python3 -c '
+          import glob
+          for path in glob.glob("**/*.txt", recursive=True):
+              with open(path, "rb") as f:
+                  data = f.read().replace(b"\r\n", b"\n")
+              if not data.endswith(b"\n"):
+                  data += b"\n"
+              data = data.replace(b"\n", b"\r\n")
+              with open(path, "wb") as f:
+                  f.write(data)
+          '
+
+      - name: Commit converted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add *.txt
+          git diff --staged --quiet || (git commit -m "Auto-convert .txt to CRLF" && git push)
