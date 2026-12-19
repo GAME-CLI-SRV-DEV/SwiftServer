@@ -1,11 +1,9 @@
 # SwiftLauncher
 a Cepstral Swift Quick Run File for GoAnimate Wrapper Offline and Other Video Makers.
-alternative for Cepstral, which will be pulled from gospeech due to VoiceForgeProxy shutting down December 22, 2026
+alternative for Cepstral, which will be probably pulled from gospeech due to VoiceForgeProxy shutting down December 22, 2026
 
 > [!CAUTION]
-> This Software Does Not Support VoiceForge. Use FlashThemes as a Alternative for Wrapper Offline.\
-> FlashThemes works well on Winlator, except when it comes to playing video directly. it is only useful for TTS.\
-> FlashThemes Wont drop VoiceForge For Now. But, it is still recommended to use Fish Audio for Barney error.
+> This Software Does Not Support VoiceForge.
 
 # Execution/Registration
 Install Cepstral Voices, and power up the launcher via cmd.
