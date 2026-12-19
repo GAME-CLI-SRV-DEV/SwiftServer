@@ -1,14 +1,11 @@
-cd %~dp0
 @echo off
-setlocal Enabledelayedexpansion
-chcp 65001
+cd /d "%~dp0"
+setlocal EnableDelayedExpansion
+chcp 65001 >nul
 cls
 title Cepstral Swift Via Command / Windows Server
-for /F %%a in ('echo prompt $E ^| cmd') do set "esc=%%a"
-echo Cepstral Launcher For Windows
-echo loading Color Support
 
-echo Loading Cepstral...
+for /F %%a in ('echo prompt $E ^| cmd') do set "esc=%%a"
 set "home=!esc![H"
 set "c0_val=30" & set "c1_val=34" & set "c2_val=32" & set "c3_val=36" & set "c4_val=31" & set "c5_val=35" & set "c6_val=33" & set "c7_val=37"
 set "c8_val=90" & set "c9_val=94" & set "ca_val=92" & set "cb_val=96" & set "cc_val=91" & set "cd_val=95" & set "ce_val=93" & set "cf_val=97"
@@ -39,17 +36,17 @@ if exist "C:\Program Files\Cepstral\bin\swift.exe" (
 
 :MENU
 cls
-echo ==========================================
-echo         CEPSTRAL SWIFT MENU
-echo ==========================================
-echo  [1] Register Voice (via reg_info.txt)
-echo  [2] Check Installed Voices ^& License Status
-echo  [3] Convert input.txt to output.wav
-echo  [4] Exit
-echo ==========================================
+echo !cb!==========================================!reset!
+echo !cf!         CEPSTRAL SWIFT MENU!reset!
+echo !cb!==========================================!reset!
+echo  !ca![1]!reset! Register Voice (via reg_info.txt)
+echo  !ca![2]!reset! Check Installed Voices ^& License Status
+echo  !ca![3]!reset! Convert input.txt to output.wav
+echo  !ca![4]!reset! Exit
+echo  !ca![5]!reset! Register Voice Preset (from initialize\)
+echo !cb!==========================================!reset!
 echo.
 
-REM Prompt user for a single keypress (1-4)
 choice /c 12345 /n /m "Select an option [1-5]: "
 
 if errorlevel 5 goto REGISTER_PRESET
@@ -59,23 +56,25 @@ if errorlevel 2 goto CHECK
 if errorlevel 1 goto REGISTER
 
 :REGISTER
+echo.
 if exist "%~dp0reg_info.txt" (
     echo Registering voice from reg_info.txt...
-    !SWIFT_PATH! --reg-voice < "%~dp0!dir!\!voice!.txt"
+    !SWIFT_PATH! --reg-voice < "%~dp0reg_info.txt"
 ) else (
-    echo Error: Voice.txt not found in %~dp0
+    echo !cc!Error: reg_info.txt not found in %~dp0!reset!
 )
 echo.
 pause
 goto MENU
 
 :REGISTER_PRESET
-set /p voice=VOICE:
+echo.
+set /p "voice=Enter Voice Name (e.g. David): "
 if exist "%~dp0initialize\!voice!.txt" (
-    echo Registering voice from reg_info.txt...
+    echo Registering !voice! from initialize\!voice!.txt...
     !SWIFT_PATH! --reg-voice < "%~dp0initialize\!voice!.txt"
 ) else (
-    echo Error: Voice.txt not found in %~dp0
+    echo !cc!Error: initialize\!voice!.txt not found in %~dp0!reset!
 )
 echo.
 pause
@@ -83,7 +82,7 @@ goto MENU
 
 :CHECK
 echo.
-%SWIFT_PATH% --voices
+!SWIFT_PATH! --voices
 echo.
 pause
 goto MENU
@@ -92,17 +91,14 @@ goto MENU
 echo.
 if exist "%~dp0input.txt" (
     echo Generating output.wav...
-    %SWIFT_PATH% -n David -f "%~dp0input.txt" -o "%~dp0output.wav"
-    echo Done! Saved to output.wav
+    !SWIFT_PATH! -n David -f "%~dp0input.txt" -o "%~dp0output.wav"
+    echo !ca!Done! Saved to output.wav!reset!
 ) else (
-    echo Error: input.txt not found in %~dp0
+    echo !cc!Error: input.txt not found in %~dp0!reset!
 )
 echo.
 pause
 goto MENU
 
 :EXIT
-exit /b
-
-
-
+exit /b 0
