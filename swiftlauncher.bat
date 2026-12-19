@@ -1,3 +1,4 @@
+cd %~dp0
 @echo off
 setlocal Enabledelayedexpansion
 chcp 65001
@@ -22,5 +23,86 @@ for %%f in (0 1 2 3 4 5 6 7 8 9 a b c d e f) do (
     )
 )
 set "reset=!esc![0m"
+
+REM Auto-detect 64-bit vs 32-bit Cepstral installation
+if exist "C:\Program Files\Cepstral\bin\swift.exe" (
+    set SWIFT_PATH="C:\Program Files\Cepstral\bin\swift.exe"
+) else if exist "C:\Program Files (x86)\Cepstral\bin\swift.exe" (
+    set SWIFT_PATH="C:\Program Files (x86)\Cepstral\bin\swift.exe"
+) else (
+    color cf
+    echo ERROR: Could not find swift.exe!
+    echo Please Install Cepstral Swift 5 on Cepstral Archive on https://netgames.approximasterstudios2004.ddnsgeek.com
+    pause
+    exit /b
+)
+
+:MENU
+cls
+echo ==========================================
+echo         CEPSTRAL SWIFT MENU
+echo ==========================================
+echo  [1] Register Voice (via reg_info.txt)
+echo  [2] Check Installed Voices ^& License Status
+echo  [3] Convert input.txt to output.wav
+echo  [4] Exit
+echo ==========================================
+echo.
+
+REM Prompt user for a single keypress (1-4)
+choice /c 12345 /n /m "Select an option [1-5]: "
+
+if errorlevel 5 goto REGISTER_PRESET
+if errorlevel 4 goto EXIT
+if errorlevel 3 goto GENERATE
+if errorlevel 2 goto CHECK
+if errorlevel 1 goto REGISTER
+
+:REGISTER
+if exist "%~dp0reg_info.txt" (
+    echo Registering voice from reg_info.txt...
+    !SWIFT_PATH! --reg-voice < "%~dp0!dir!\!voice!.txt"
+) else (
+    echo Error: Voice.txt not found in %~dp0
+)
+echo.
+pause
+goto MENU
+
+:REGISTER_PRESET
+set /p voice=VOICE:
+if exist "%~dp0initialize\!voice!.txt" (
+    echo Registering voice from reg_info.txt...
+    !SWIFT_PATH! --reg-voice < "%~dp0initialize\!voice!.txt"
+) else (
+    echo Error: Voice.txt not found in %~dp0
+)
+echo.
+pause
+goto MENU
+
+:CHECK
+echo.
+%SWIFT_PATH% --voices
+echo.
+pause
+goto MENU
+
+:GENERATE
+echo.
+if exist "%~dp0input.txt" (
+    echo Generating output.wav...
+    %SWIFT_PATH% -n David -f "%~dp0input.txt" -o "%~dp0output.wav"
+    echo Done! Saved to output.wav
+) else (
+    echo Error: input.txt not found in %~dp0
+)
+echo.
+pause
+goto MENU
+
+:EXIT
+exit /b
+
 
 
