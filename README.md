@@ -7,7 +7,6 @@ alternative for Cepstral, which will be probably pulled from gospeech due to Voi
 
 # Execution/Registration
 Install Cepstral Voices, and power up the launcher via cmd.
-set the output.
 registration is required. you can use the preset for the registration preset by fellow goanimators.
 
 # Mobile Execution
@@ -18,7 +17,7 @@ Winlator Installation is Developer Options Only however.
 
 execute the batch file in cmd like you do.
 
-NOTE! RUNNING ON WINDOWS SERVER IS RECOMMENDED!
+NOTE! RUNNING AS A SERVER MODE ON WINDOWS SERVER, AND ACCESSING VIA MOBILE BROWSER IS RECOMMENDED OVER RUNNING ON WINLATOR! 
 
 # Cloud VPS Execution
 Your Server Must be Compatible with Windows Server, otherwise, You still need wine on server.
