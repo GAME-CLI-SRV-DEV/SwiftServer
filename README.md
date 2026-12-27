@@ -24,3 +24,4 @@ Your Server Must be Compatible with Windows Server.
 
 # Wine Tier
 Garbage: The Cepstral 5.1.0 works perfectly, except this program depends on node.js for Windows for server features, thus making it incompatible with linux server.
+best idea is to run a Windows server, or use a home hosting.
