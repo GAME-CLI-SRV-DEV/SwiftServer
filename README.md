@@ -20,6 +20,7 @@ execute the batch file in cmd like you do.
 NOTE! RUNNING AS A SERVER MODE ON WINDOWS SERVER, AND ACCESSING VIA MOBILE BROWSER IS RECOMMENDED OVER RUNNING ON WINLATOR! 
 
 # Cloud VPS Execution
-Your Server Must be Compatible with Windows Server, otherwise, You still need wine on server.
+Your Server Must be Compatible with Windows Server. 
 
-
+# Wine Tier
+Garbage: The Cepstral 5.1.0 works perfectly, except this program depends on node.js for Windows for server features, thus making it incompatible with linux server.
