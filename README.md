@@ -3,7 +3,7 @@ a Cepstral Swift Quick Run File for GoAnimate Wrapper Offline and Other Video Ma
 alternative for Cepstral, which will be probably pulled from gospeech due to VoiceForgeProxy shutting down December 22, 2026
 
 > [!CAUTION]
-> This Software Does Not Support VoiceForge.
+> This Software Does Not Support VoiceForge and is API Only.
 
 # Execution/Registration
 Install Cepstral Voices, and power up the launcher via cmd.
