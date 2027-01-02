@@ -1,6 +1,6 @@
 # SwiftLauncher
 a Cepstral Swift Quick Run File for GoAnimate Wrapper Offline and Other Video Makers.
-alternative for Cepstral, which will be probably pulled from gospeech due to VoiceForgeProxy shutting down December 22, 2026
+alternative for Cepstral.
 
 > [!CAUTION]
 > This Software Does Not Support VoiceForge and is API Only.
